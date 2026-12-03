@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darts</title>
+<meta name="description" content="Opiskelijan tekemä esittely dartsista: säännöt, historia, välineet ja laji Suomessa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --baize:#1b3b2f;
+  --paper:#f3f5f1;
+  --ink:#15211c;
+  --muted:#4a5a53;
+  --red:#c42f2c;
+  --green:#1f6b45;
+  --cream:#ece3c8;
+  --brass:#b8964a;
+  --line:#cfd8d2;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Source Serif 4",Georgia,"Times New Roman",serif;
+  font-size:1.125rem;line-height:1.7;
+}
+h1,h2,.brand,nav a,.btn,th,figcaption{font-family:"Archivo","Helvetica Neue",Arial,sans-serif}
+a{color:var(--green);text-underline-offset:.2em}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--paper);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+
+.site-header{
+  background:var(--baize);color:#fff;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:.5rem 2rem;padding:.9rem clamp(1rem,4vw,3rem);
+  border-bottom:4px solid var(--brass);
+}
+.brand{font-weight:800;font-size:1.5rem;color:#fff;text-decoration:none;letter-spacing:.02em}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+nav a{color:#dfe9e3;text-decoration:none;font-weight:500;font-size:1rem;padding:.25rem 0;border-bottom:2px solid transparent}
+nav a:hover{color:#fff;border-color:var(--brass)}
+nav a[aria-current="page"]{color:#fff;border-color:var(--red)}
+
+.wrap{max-width:46rem;margin:0 auto;padding:2.5rem 1.25rem}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.1;font-weight:800;margin:0 0 1rem;color:var(--baize)}
+h2{font-size:1.6rem;line-height:1.2;font-weight:700;margin:2.5rem 0 .75rem;color:var(--baize)}
+.lead{font-size:1.3rem;line-height:1.55;color:var(--muted)}
+.plain{padding-left:1.2rem}
+li{margin-bottom:.4rem}
+.source{font-size:.95rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem;margin-top:2.5rem}
+
+figure{margin:2rem 0}
+figure img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--line);border-radius:4px}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.5rem}
+
+table{border-collapse:collapse;width:100%;margin:1rem 0 2rem;font-size:1rem}
+caption{text-align:left;font-family:"Archivo",Arial,sans-serif;font-weight:700;padding-bottom:.5rem}
+th,td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+thead th{border-bottom:2px solid var(--baize)}
+tbody th{font-weight:500}
+
+/* Hero */
+.hero{
+  background:var(--baize);color:#fff;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;gap:2rem;
+  padding:3rem clamp(1rem,6vw,5rem);
+}
+.hero h1{color:#fff;font-size:clamp(3.5rem,10vw,6.5rem);margin:0 0 .5rem;line-height:1}
+.hero .lead{color:#d6e3db}
+.hero-board{max-width:30rem;width:100%;justify-self:center}
+.btn{
+  display:inline-block;background:var(--red);color:#fff;text-decoration:none;
+  font-weight:700;padding:.75rem 1.4rem;border-radius:3px;
+}
+.btn:hover{background:#fff;color:var(--red)}
+
+/* Dartboard */
+.board{width:100%;height:auto;display:block}
+.b-rim{fill:#0f1a15}
+.b-wire{fill:#0f1a15;stroke:var(--brass);stroke-width:1.5}
+.b-black{fill:#18241f;stroke:#8e9a94;stroke-width:.6}
+.b-cream{fill:var(--cream);stroke:#8e9a94;stroke-width:.6}
+.b-red{fill:var(--red);stroke:#8e9a94;stroke-width:.6}
+.b-green{fill:var(--green);stroke:#8e9a94;stroke-width:.6}
+.b-num{fill:#fff;font:700 15px "Archivo",Arial,sans-serif}
+
+.site-footer{border-top:4px solid var(--baize);padding:1.5rem clamp(1rem,4vw,3rem);color:var(--muted);font-size:.95rem}
+.site-footer p{margin:0;max-width:46rem;margin-inline:auto}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;padding:2rem 1.25rem}
+  .hero-board{max-width:20rem}
+  body{font-size:1.05rem}
+}
+
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}.site-header{position:sticky;top:0;z-index:5}h2.sec{font-size:clamp(2rem,5vw,2.6rem);font-weight:800;margin-top:0;border-top:4px solid var(--baize);padding-top:1.5rem}section.wrap + section.wrap{border-top:0}
+
+figure.rund img{aspect-ratio:1;max-width:26rem;margin-inline:auto;object-fit:contain;background:none}
+</style>
+</head>
+<body id="alku">
+<a class="skip" href="#johdanto">Siirry sisältöön</a>
+<header class="site-header">
+  <a class="brand" href="#alku">Darts</a>
+  <nav aria-label="Päävalikko"><a href="#johdanto">Johdanto</a><a href="#saannot">Säännöt</a><a href="#historia">Historia</a><a href="#valineet">Välineet</a><a href="#suomi">Suomessa</a><a href="#lahteet">Lähteet</a></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-board"><svg class="board" viewBox="-205 -205 410 410" role="img" aria-label="Dartstaulu, jossa on 20 sektoria, tuplarengas, triplarengas ja keskiö">
+<circle r="203" class="b-rim"/><circle r="172" class="b-wire"/>
+<path class="b-black" d="M-15.49,-97.78 A99,99 0 0 1 15.49,-97.78 L2.49,-15.70 A15.9,15.9 0 0 0 -2.49,-15.70Z"/>
+<path class="b-red" d="M-16.74,-105.68 A107,107 0 0 1 16.74,-105.68 L15.49,-97.78 A99,99 0 0 0 -15.49,-97.78Z"/>
+<path class="b-black" d="M-25.34,-160.01 A162,162 0 0 1 25.34,-160.01 L16.74,-105.68 A107,107 0 0 0 -16.74,-105.68Z"/>
+<path class="b-red" d="M-26.59,-167.91 A170,170 0 0 1 26.59,-167.91 L25.34,-160.01 A162,162 0 0 0 -25.34,-160.01Z"/>
+<text x="0.0" y="-182.0" class="b-num" text-anchor="middle">20</text>
+<path class="b-cream" d="M15.49,-97.78 A99,99 0 0 1 44.95,-88.21 L7.22,-14.17 A15.9,15.9 0 0 0 2.49,-15.70Z"/>
+<path class="b-green" d="M16.74,-105.68 A107,107 0 0 1 48.58,-95.34 L44.95,-88.21 A99,99 0 0 0 15.49,-97.78Z"/>
+<path class="b-cream" d="M25.34,-160.01 A162,162 0 0 1 73.55,-144.34 L48.58,-95.34 A107,107 0 0 0 16.74,-105.68Z"/>
+<path class="b-green" d="M26.59,-167.91 A170,170 0 0 1 77.18,-151.47 L73.55,-144.34 A162,162 0 0 0 25.34,-160.01Z"/>
+<text x="57.8" y="-172.8" class="b-num" text-anchor="middle">1</text>
+<path class="b-black" d="M44.95,-88.21 A99,99 0 0 1 70.00,-70.00 L11.24,-11.24 A15.9,15.9 0 0 0 7.22,-14.17Z"/>
+<path class="b-red" d="M48.58,-95.34 A107,107 0 0 1 75.66,-75.66 L70.00,-70.00 A99,99 0 0 0 44.95,-88.21Z"/>
+<path class="b-black" d="M73.55,-144.34 A162,162 0 0 1 114.55,-114.55 L75.66,-75.66 A107,107 0 0 0 48.58,-95.34Z"/>
+<path class="b-red" d="M77.18,-151.47 A170,170 0 0 1 120.21,-120.21 L114.55,-114.55 A162,162 0 0 0 73.55,-144.34Z"/>
+<text x="109.9" y="-146.3" class="b-num" text-anchor="middle">18</text>
+<path class="b-cream" d="M70.00,-70.00 A99,99 0 0 1 88.21,-44.95 L14.17,-7.22 A15.9,15.9 0 0 0 11.24,-11.24Z"/>
+<path class="b-green" d="M75.66,-75.66 A107,107 0 0 1 95.34,-48.58 L88.21,-44.95 A99,99 0 0 0 70.00,-70.00Z"/>
+<path class="b-cream" d="M114.55,-114.55 A162,162 0 0 1 144.34,-73.55 L95.34,-48.58 A107,107 0 0 0 75.66,-75.66Z"/>
+<path class="b-green" d="M120.21,-120.21 A170,170 0 0 1 151.47,-77.18 L144.34,-73.55 A162,162 0 0 0 114.55,-114.55Z"/>
+<text x="151.3" y="-104.9" class="b-num" text-anchor="middle">4</text>
+<path class="b-black" d="M88.21,-44.95 A99,99 0 0 1 97.78,-15.49 L15.70,-2.49 A15.9,15.9 0 0 0 14.17,-7.22Z"/>
+<path class="b-red" d="M95.34,-48.58 A107,107 0 0 1 105.68,-16.74 L97.78,-15.49 A99,99 0 0 0 88.21,-44.95Z"/>
+<path class="b-black" d="M144.34,-73.55 A162,162 0 0 1 160.01,-25.34 L105.68,-16.74 A107,107 0 0 0 95.34,-48.58Z"/>
+<path class="b-red" d="M151.47,-77.18 A170,170 0 0 1 167.91,-26.59 L160.01,-25.34 A162,162 0 0 0 144.34,-73.55Z"/>
+<text x="177.8" y="-52.8" class="b-num" text-anchor="middle">13</text>
+<path class="b-cream" d="M97.78,-15.49 A99,99 0 0 1 97.78,15.49 L15.70,2.49 A15.9,15.9 0 0 0 15.70,-2.49Z"/>
+<path class="b-green" d="M105.68,-16.74 A107,107 0 0 1 105.68,16.74 L97.78,15.49 A99,99 0 0 0 97.78,-15.49Z"/>
+<path class="b-cream" d="M160.01,-25.34 A162,162 0 0 1 160.01,25.34 L105.68,16.74 A107,107 0 0 0 105.68,-16.74Z"/>
+<path class="b-green" d="M167.91,-26.59 A170,170 0 0 1 167.91,26.59 L160.01,25.34 A162,162 0 0 0 160.01,-25.34Z"/>
+<text x="187.0" y="5.0" class="b-num" text-anchor="middle">6</text>
+<path class="b-black" d="M97.78,15.49 A99,99 0 0 1 88.21,44.95 L14.17,7.22 A15.9,15.9 0 0 0 15.70,2.49Z"/>
+<path class="b-red" d="M105.68,16.74 A107,107 0 0 1 95.34,48.58 L88.21,44.95 A99,99 0 0 0 97.78,15.49Z"/>
+<path class="b-black" d="M160.01,25.34 A162,162 0 0 1 144.34,73.55 L95.34,48.58 A107,107 0 0 0 105.68,16.74Z"/>
+<path class="b-red" d="M167.91,26.59 A170,170 0 0 1 151.47,77.18 L144.34,73.55 A162,162 0 0 0 160.01,25.34Z"/>
+<text x="177.8" y="62.8" class="b-num" text-anchor="middle">10</text>
+<path class="b-cream" d="M88.21,44.95 A99,99 0 0 1 70.00,70.00 L11.24,11.24 A15.9,15.9 0 0 0 14.17,7.22Z"/>
+<path class="b-green" d="M95.34,48.58 A107,107 0 0 1 75.66,75.66 L70.00,70.00 A99,99 0 0 0 88.21,44.95Z"/>
+<path class="b-cream" d="M144.34,73.55 A162,162 0 0 1 114.55,114.55 L75.66,75.66 A107,107 0 0 0 95.34,48.58Z"/>
+<path class="b-green" d="M151.47,77.18 A170,170 0 0 1 120.21,120.21 L114.55,114.55 A162,162 0 0 0 144.34,73.55Z"/>
+<text x="151.3" y="114.9" class="b-num" text-anchor="middle">15</text>
+<path class="b-black" d="M70.00,70.00 A99,99 0 0 1 44.95,88.21 L7.22,14.17 A15.9,15.9 0 0 0 11.24,11.24Z"/>
+<path class="b-red" d="M75.66,75.66 A107,107 0 0 1 48.58,95.34 L44.95,88.21 A99,99 0 0 0 70.00,70.00Z"/>
+<path class="b-black" d="M114.55,114.55 A162,162 0 0 1 73.55,144.34 L48.58,95.34 A107,107 0 0 0 75.66,75.66Z"/>
+<path class="b-red" d="M120.21,120.21 A170,170 0 0 1 77.18,151.47 L73.55,144.34 A162,162 0 0 0 114.55,114.55Z"/>
+<text x="109.9" y="156.3" class="b-num" text-anchor="middle">2</text>
+<path class="b-cream" d="M44.95,88.21 A99,99 0 0 1 15.49,97.78 L2.49,15.70 A15.9,15.9 0 0 0 7.22,14.17Z"/>
+<path class="b-green" d="M48.58,95.34 A107,107 0 0 1 16.74,105.68 L15.49,97.78 A99,99 0 0 0 44.95,88.21Z"/>
+<path class="b-cream" d="M73.55,144.34 A162,162 0 0 1 25.34,160.01 L16.74,105.68 A107,107 0 0 0 48.58,95.34Z"/>
+<path class="b-green" d="M77.18,151.47 A170,170 0 0 1 26.59,167.91 L25.34,160.01 A162,162 0 0 0 73.55,144.34Z"/>
+<text x="57.8" y="182.8" class="b-num" text-anchor="middle">17</text>
+<path class="b-black" d="M15.49,97.78 A99,99 0 0 1 -15.49,97.78 L-2.49,15.70 A15.9,15.9 0 0 0 2.49,15.70Z"/>
+<path class="b-red" d="M16.74,105.68 A107,107 0 0 1 -16.74,105.68 L-15.49,97.78 A99,99 0 0 0 15.49,97.78Z"/>
+<path class="b-black" d="M25.34,160.01 A162,162 0 0 1 -25.34,160.01 L-16.74,105.68 A107,107 0 0 0 16.74,105.68Z"/>
+<path class="b-red" d="M26.59,167.91 A170,170 0 0 1 -26.59,167.91 L-25.34,160.01 A162,162 0 0 0 25.34,160.01Z"/>
+<text x="0.0" y="192.0" class="b-num" text-anchor="middle">3</text>
+<path class="b-cream" d="M-15.49,97.78 A99,99 0 0 1 -44.95,88.21 L-7.22,14.17 A15.9,15.9 0 0 0 -2.49,15.70Z"/>
+<path class="b-green" d="M-16.74,105.68 A107,107 0 0 1 -48.58,95.34 L-44.95,88.21 A99,99 0 0 0 -15.49,97.78Z"/>
+<path class="b-cream" d="M-25.34,160.01 A162,162 0 0 1 -73.55,144.34 L-48.58,95.34 A107,107 0 0 0 -16.74,105.68Z"/>
+<path class="b-green" d="M-26.59,167.91 A170,170 0 0 1 -77.18,151.47 L-73.55,144.34 A162,162 0 0 0 -25.34,160.01Z"/>
+<text x="-57.8" y="182.8" class="b-num" text-anchor="middle">19</text>
+<path class="b-black" d="M-44.95,88.21 A99,99 0 0 1 -70.00,70.00 L-11.24,11.24 A15.9,15.9 0 0 0 -7.22,14.17Z"/>
+<path class="b-red" d="M-48.58,95.34 A107,107 0 0 1 -75.66,75.66 L-70.00,70.00 A99,99 0 0 0 -44.95,88.21Z"/>
+<path class="b-black" d="M-73.55,144.34 A162,162 0 0 1 -114.55,114.55 L-75.66,75.66 A107,107 0 0 0 -48.58,95.34Z"/>
+<path class="b-red" d="M-77.18,151.47 A170,170 0 0 1 -120.21,120.21 L-114.55,114.55 A162,162 0 0 0 -73.55,144.34Z"/>
+<text x="-109.9" y="156.3" class="b-num" text-anchor="middle">7</text>
+<path class="b-cream" d="M-70.00,70.00 A99,99 0 0 1 -88.21,44.95 L-14.17,7.22 A15.9,15.9 0 0 0 -11.24,11.24Z"/>
+<path class="b-green" d="M-75.66,75.66 A107,107 0 0 1 -95.34,48.58 L-88.21,44.95 A99,99 0 0 0 -70.00,70.00Z"/>
+<path class="b-cream" d="M-114.55,114.55 A162,162 0 0 1 -144.34,73.55 L-95.34,48.58 A107,107 0 0 0 -75.66,75.66Z"/>
+<path class="b-green" d="M-120.21,120.21 A170,170 0 0 1 -151.47,77.18 L-144.34,73.55 A162,162 0 0 0 -114.55,114.55Z"/>
+<text x="-151.3" y="114.9" class="b-num" text-anchor="middle">16</text>
+<path class="b-black" d="M-88.21,44.95 A99,99 0 0 1 -97.78,15.49 L-15.70,2.49 A15.9,15.9 0 0 0 -14.17,7.22Z"/>
+<path class="b-red" d="M-95.34,48.58 A107,107 0 0 1 -105.68,16.74 L-97.78,15.49 A99,99 0 0 0 -88.21,44.95Z"/>
+<path class="b-black" d="M-144.34,73.55 A162,162 0 0 1 -160.01,25.34 L-105.68,16.74 A107,107 0 0 0 -95.34,48.58Z"/>
+<path class="b-red" d="M-151.47,77.18 A170,170 0 0 1 -167.91,26.59 L-160.01,25.34 A162,162 0 0 0 -144.34,73.55Z"/>
+<text x="-177.8" y="62.8" class="b-num" text-anchor="middle">8</text>
+<path class="b-cream" d="M-97.78,15.49 A99,99 0 0 1 -97.78,-15.49 L-15.70,-2.49 A15.9,15.9 0 0 0 -15.70,2.49Z"/>
+<path class="b-green" d="M-105.68,16.74 A107,107 0 0 1 -105.68,-16.74 L-97.78,-15.49 A99,99 0 0 0 -97.78,15.49Z"/>
+<path class="b-cream" d="M-160.01,25.34 A162,162 0 0 1 -160.01,-25.34 L-105.68,-16.74 A107,107 0 0 0 -105.68,16.74Z"/>
+<path class="b-green" d="M-167.91,26.59 A170,170 0 0 1 -167.91,-26.59 L-160.01,-25.34 A162,162 0 0 0 -160.01,25.34Z"/>
+<text x="-187.0" y="5.0" class="b-num" text-anchor="middle">11</text>
+<path class="b-black" d="M-97.78,-15.49 A99,99 0 0 1 -88.21,-44.95 L-14.17,-7.22 A15.9,15.9 0 0 0 -15.70,-2.49Z"/>
+<path class="b-red" d="M-105.68,-16.74 A107,107 0 0 1 -95.34,-48.58 L-88.21,-44.95 A99,99 0 0 0 -97.78,-15.49Z"/>
+<path class="b-black" d="M-160.01,-25.34 A162,162 0 0 1 -144.34,-73.55 L-95.34,-48.58 A107,107 0 0 0 -105.68,-16.74Z"/>
+<path class="b-red" d="M-167.91,-26.59 A170,170 0 0 1 -151.47,-77.18 L-144.34,-73.55 A162,162 0 0 0 -160.01,-25.34Z"/>
+<text x="-177.8" y="-52.8" class="b-num" text-anchor="middle">14</text>
+<path class="b-cream" d="M-88.21,-44.95 A99,99 0 0 1 -70.00,-70.00 L-11.24,-11.24 A15.9,15.9 0 0 0 -14.17,-7.22Z"/>
+<path class="b-green" d="M-95.34,-48.58 A107,107 0 0 1 -75.66,-75.66 L-70.00,-70.00 A99,99 0 0 0 -88.21,-44.95Z"/>
+<path class="b-cream" d="M-144.34,-73.55 A162,162 0 0 1 -114.55,-114.55 L-75.66,-75.66 A107,107 0 0 0 -95.34,-48.58Z"/>
+<path class="b-green" d="M-151.47,-77.18 A170,170 0 0 1 -120.21,-120.21 L-114.55,-114.55 A162,162 0 0 0 -144.34,-73.55Z"/>
+<text x="-151.3" y="-104.9" class="b-num" text-anchor="middle">9</text>
+<path class="b-black" d="M-70.00,-70.00 A99,99 0 0 1 -44.95,-88.21 L-7.22,-14.17 A15.9,15.9 0 0 0 -11.24,-11.24Z"/>
+<path class="b-red" d="M-75.66,-75.66 A107,107 0 0 1 -48.58,-95.34 L-44.95,-88.21 A99,99 0 0 0 -70.00,-70.00Z"/>
+<path class="b-black" d="M-114.55,-114.55 A162,162 0 0 1 -73.55,-144.34 L-48.58,-95.34 A107,107 0 0 0 -75.66,-75.66Z"/>
+<path class="b-red" d="M-120.21,-120.21 A170,170 0 0 1 -77.18,-151.47 L-73.55,-144.34 A162,162 0 0 0 -114.55,-114.55Z"/>
+<text x="-109.9" y="-146.3" class="b-num" text-anchor="middle">12</text>
+<path class="b-cream" d="M-44.95,-88.21 A99,99 0 0 1 -15.49,-97.78 L-2.49,-15.70 A15.9,15.9 0 0 0 -7.22,-14.17Z"/>
+<path class="b-green" d="M-48.58,-95.34 A107,107 0 0 1 -16.74,-105.68 L-15.49,-97.78 A99,99 0 0 0 -44.95,-88.21Z"/>
+<path class="b-cream" d="M-73.55,-144.34 A162,162 0 0 1 -25.34,-160.01 L-16.74,-105.68 A107,107 0 0 0 -48.58,-95.34Z"/>
+<path class="b-green" d="M-77.18,-151.47 A170,170 0 0 1 -26.59,-167.91 L-25.34,-160.01 A162,162 0 0 0 -73.55,-144.34Z"/>
+<text x="-57.8" y="-172.8" class="b-num" text-anchor="middle">5</text>
+<circle r="15.9" class="b-green"/><circle r="6.35" class="b-red"/></svg></div>
+  <div class="hero-text">
+    <h1>Darts</h1>
+    <p class="lead">Kolme tikkaa, kaksikymmentä sektoria ja yksi tarkka käsi. Darts on heittolaji, jota pelataan sekä pubeissa että maailmanmestaruuskisoissa.</p>
+    <p><a class="btn" href="#saannot">Näin peli toimii</a></p>
+  </div>
+</section>
+
+
+<section class="wrap" id="johdanto">
+  <h2>Mikä darts on?</h2>
+  <p>Dartsissa pelaaja heittää pieniä tikkoja seinällä olevaan pyöreään tauluun. Taulu on jaettu 20 sektoriin, ja jokaisella sektorilla on oma pistearvonsa. Taulun renkaat kertovat, kuinka monella kerrotaan: ulompi kapea rengas tuplaa pisteet, sisempi kapea rengas triplaa ne.</p>
+  <p>Lajia pelataan yleensä vuorotellen kahden pelaajan kesken. Yhdellä vuorolla heitetään kolme tikkaa, ja tavoitteena on pudottaa oma pistemäärä täsmälleen nollaan ennen vastustajaa.</p>
+  <figure class="rund">
+  <img src="kuvat/dartstaulu.jpg" alt="Dartstaulu, jossa näkyvät numeroidut sektorit, tuplarengas, triplarengas ja keskiö" loading="lazy" width="500" height="500">
+  <figcaption>Dartstaulu. Kuva: IIVQ ja Stannered, Wikimedia Commons, lisenssi: <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fi">CC BY-SA 3.0</a> tai GNU Free Documentation License 1.2 tai uudempi (katso <a href="https://commons.wikimedia.org/wiki/File:Dartboard_unlabeled.svg">kuvan Commons-sivu</a>).</figcaption>
+</figure>
+</section>
+
+
+<section class="wrap" id="saannot">
+  <h2 class="sec">Säännöt</h2>
+  <p class="lead">Dartsin perussäännöt mahtuvat muutamaan lauseeseen, mutta kunnolla heittäminen vie vuosia.</p>
+
+  <h2>Taulun pisteytys</h2>
+  <ul class="plain">
+    <li><strong>Sektorit 1–20:</strong> tikka sektorin ison alueen sisällä tuottaa sektorin numeron verran pisteitä.</li>
+    <li><strong>Ulompi kapea rengas (tupla):</strong> pisteet kerrotaan kahdella.</li>
+    <li><strong>Sisempi kapea rengas (tripla):</strong> pisteet kerrotaan kolmella.</li>
+    <li><strong>Ulompi keskiö (vihreä):</strong> 25 pistettä.</li>
+    <li><strong>Sisempi keskiö (punainen, bullseye):</strong> 50 pistettä.</li>
+  </ul>
+  <p>Yhdellä heittovuorolla suurin mahdollinen pistemäärä on 180, eli kolme tikkaa kolmoskaksikymppiseen (3 × 60).</p>
+
+  <h2>Pelimuoto 501</h2>
+  <ol>
+    <li>Kumpikin pelaaja aloittaa 501 pisteestä.</li>
+    <li>Pelaajat heittävät vuorotellen kolme tikkaa, ja heitetyt pisteet vähennetään pistemäärästä.</li>
+    <li>Peli voitetaan pudottamalla pisteet täsmälleen nollaan.</li>
+    <li>Viimeisen tikan pitää osua tuplaan tai bullseyehin (double out). Jos pisteet menevät alle nollan tai jäävät yhteen, vuoro mitätöityy.</li>
+  </ol>
+  <p>Korkein mahdollinen päätösheitto kolmella tikalla on 170 pistettä. Täydellinen 501-peli päättyy yhdeksällä tikalla (nine-darter), mikä on lajin harvinaisimpia suorituksia.</p>
+
+  <h2>Heittoetäisyys</h2>
+  <p>Heittoviivalta (oche) tauluun on 237 cm. Lisää välineiden mitoista löytyy <a href="#valineet">välinesivulta</a>.</p>
+  <p class="source">Lähteet: Suomen Dartsliitto, WDF ja Wikipedia. Tarkemmat tiedot <a href="#lahteet">lähdesivulla</a>.</p>
+</section>
+<section class="wrap" id="historia">
+  <h2 class="sec">Historia</h2>
+  <p class="lead">Darts on kehittynyt keskiaikaisesta sotilaiden ajanvietteestä kansainväliseksi televisiourheiluksi.</p>
+
+  <h2>Alkuaikoina</h2>
+  <p>Yleisen tarinan mukaan darts sai alkunsa Englannissa, kun sotilaat heittelivät lyhyitä nuolia tynnyrin pohjaan tai puunrungon poikkileikkaukseen. Puun säröily ja kasvuvuosirenkaat olisivat näin antaneet taulun ensimmäisen jaon sektoreihin.</p>
+  <p>Nykyisen numeroinnin keksijäksi mainitaan usein lancashirelainen kirvesmies Brian Gamlin vuonna 1896. Tämä on kuitenkin pikemminkin kertomus kuin varmistettu historiatieto.</p>
+  <figure>
+  <img src="kuvat/historia.jpg" alt="Kuva Shropshiren finaalista News of the World -dartsmestaruuskilpailuissa" loading="lazy" width="800" height="500">
+  <figcaption>Shropshiren finaali News of the World -dartsmestaruuskilpailuissa 5.3.1952. Kuva: Geoff Charles, <a href="https://commons.wikimedia.org/wiki/File:Shropshire_Final_of_The_News_Of_The_World%27s_Darts_Championships_(1509124).jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>.</figcaption>
+</figure>
+
+  <h2>Pubista ammattilaisuuteen</h2>
+  <p>1900-luvulla darts levisi brittiläisiin pubeihin ja sieltä sarjoihin ja kilpailuihin. Ammattilaisten kilpailut järjestäytyivät omaksi kokonaisuudekseen 1990-luvun alussa, kun joukko huippupelaajia erosi vanhasta liitosta ja perusti oman järjestön. Siitä kehittyi nykyinen PDC (Professional Darts Corporation).</p>
+  <p>Nykyään PDC:n MM-kisat pelataan Lontoon Alexandra Palacessa, ja ne keräävät suuret katsojamäärät televisiossa.</p>
+  <p class="source">Lähteet: Wikipedia, PDC. Tarkista vuosiluvut vielä lähteistä ennen palautusta.</p>
+</section>
+<section class="wrap" id="valineet">
+  <h2 class="sec">Välineet</h2>
+  <p class="lead">Dartsiin tarvitaan taulu, tikat ja tarkat mitat. Kun mitat ovat oikein, sama peli näyttää samalta joka paikassa.</p>
+
+  <h2>Mitat</h2>
+  <table>
+    <caption>Taulun ja heittopaikan viralliset mitat</caption>
+    <thead><tr><th scope="col">Asia</th><th scope="col">Mitta</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Bullseyen korkeus lattiasta</th><td>173 cm</td></tr>
+      <tr><th scope="row">Heittoetäisyys taulusta (oche)</th><td>237 cm</td></tr>
+      <tr><th scope="row">Tikan suurin paino</th><td>50 g</td></tr>
+      <tr><th scope="row">Tikan suurin pituus</th><td>30,5 cm</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Tikka</h2>
+  <p>Tikka koostuu neljästä osasta: kärjestä, tynnyristä (kädessä pidettävä osa), varresta ja siivestä. Tikat valitaan oman otteen ja heittotyylin mukaan, joten painoissa ja muodoissa on paljon vaihtelua.</p>
+  <figure>
+  <img src="kuvat/tikat.jpg" alt="Lähikuva dartstikasta puupinnalla" loading="lazy" width="800" height="500">
+  <figcaption>Lähikuva tikasta puupinnalla. Kuva: <a href="https://www.pexels.com/fi-fi/kuva/lahikuva-tikanheitosta-puupinnalla-36680595/">Rick Welter, Pexels</a> (<a href="https://www.pexels.com/fi-fi/license/">Pexels-lisenssi</a>).</figcaption>
+</figure>
+
+  <h2>Taulu</h2>
+  <p>Kilpailukäytössä on yleensä sisalkuiduista valmistettu taulu. Sisal korjaantuu osumien jälkeen, ja tikat jäävät siihen hyvin kiinni. Tikka voi silti pomppia pois, jos se osuu langoitukseen.</p>
+  <figure>
+  <img src="kuvat/taulut.jpg" alt="Kaksi dartstaulua vanhalla tiiliseinällä kahvilassa" loading="lazy" width="800" height="500">
+  <figcaption>Kaksi dartstaulua tiiliseinällä kahvilassa Vitebskissä, Valko-Venäjällä. Kuva: <a href="https://www.pexels.com/fi-fi/kuva/puu-kirkas-vaalea-kevyt-18719128/">Artem Balashevsky, Pexels</a> (<a href="https://www.pexels.com/fi-fi/license/">Pexels-lisenssi</a>).</figcaption>
+</figure>
+  <p class="source">Lähteet: WDF:n ja PDC:n säännöt, Wikipedia.</p>
+</section>
+<section class="wrap" id="suomi">
+  <h2 class="sec">Darts Suomessa</h2>
+  <p class="lead">Suomessa darts on kasvanut pubipelistä järjestetyksi kilpailulajiksi.</p>
+
+  <!-- TÄYDENNÄ: hae tarkat tiedot (perustamisvuosi, MM-kisaedustus, tunnetut pelaajat) osoitteesta dartsliitto.fi ja kirjaa lähde lähdesivulle. -->
+  <h2>Laji kotimaassa</h2>
+  <p>Lajin kotimaisena kattojärjestönä toimii Suomen Dartsliitto. Se vastaa kilpailutoiminnasta, ja liiton sivuilta löytyvät kilpailukalenteri, tulokset ja seurat.</p>
+  <p>Dartsia voi harrastaa seuroissa, sarjoissa ja kaveriporukalla. Aloittaminen on edullista, koska pelaaminen vaatii vain taulun, tikat ja vähän seinätilaa.</p>
+
+  <h2>Näin pääset alkuun</h2>
+  <ol>
+    <li>Etsi lähin dartsseura Suomen Dartsliiton sivuilta.</li>
+    <li>Osta tai lainaa aloittelijan tikat ja taulu.</li>
+    <li>Mittaa taulun korkeus ja heittoetäisyys oikein (ks. <a href="#valineet">välineet</a>).</li>
+    <li>Harjoittele ensin kolmoskaksikymmentä, sitten tuplat.</li>
+  </ol>
+  <p class="source">Lähde: Suomen Dartsliitto (dartsliitto.fi).</p>
+</section>
+<section class="wrap" id="lahteet">
+  <h2 class="sec">Lähteet</h2>
+  <p class="lead">Tälle sivustolle on haettu tietoa seuraavista lähteistä.</p>
+
+  <h2>Tekstilähteet</h2>
+  <ul class="plain">
+    <li>Suomen Dartsliitto. <a href="https://www.dartsliitto.fi">dartsliitto.fi</a>. Haettu 3.12.2026.</li>
+    <li>Professional Darts Corporation (PDC). <a href="https://www.pdc.tv">pdc.tv</a>. Haettu 3.12.2026.</li>
+    <li>World Darts Federation (WDF). <a href="https://www.dartswdf.com">dartswdf.com</a>. Haettu 3.12.2026.</li>
+    <li>Wikipedia: Darts. <a href="https://fi.wikipedia.org/wiki/Darts">fi.wikipedia.org/wiki/Darts</a>. Haettu 3.12.2026.</li>
+  </ul>
+
+  <h2>Kuvat</h2>
+  <ul class="plain">
+    <!-- Lisää jokaiselle kuvalle: tekijä, lisenssi ja linkki. -->
+    <li>Dartboard unlabeled.svg. Tekijät IIVQ ja Stannered. Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Dartboard_unlabeled.svg">Kuvan sivu</a>. Lisenssi: <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.fi">CC BY-SA 3.0</a> tai GNU Free Documentation License 1.2 tai uudempi. Haettu 3.12.2026.</li>
+    <li>Shropshire Final of The News Of The World's Darts Championships (1509124). Kuvaaja Geoff Charles, 5.3.1952. Wikimedia Commons. <a href="https://commons.wikimedia.org/wiki/File:Shropshire_Final_of_The_News_Of_The_World%27s_Darts_Championships_(1509124).jpg">Kuvan sivu</a>. Lisenssi: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fi">CC BY-SA 4.0</a>. Haettu 3.12.2026.</li>
+    <li>Kaksi dartstaulua tiiliseinällä. Kuvaaja Artem Balashevsky, Pexels. <a href="https://www.pexels.com/fi-fi/kuva/puu-kirkas-vaalea-kevyt-18719128/">Kuvan sivu</a>. Lisenssi: <a href="https://www.pexels.com/fi-fi/license/">Pexels-lisenssi</a>. Haettu 3.12.2026.</li>
+    <li>Lähikuva tikasta puupinnalla. Kuvaaja Rick Welter, Pexels. <a href="https://www.pexels.com/fi-fi/kuva/lahikuva-tikanheitosta-puupinnalla-36680595/">Kuvan sivu</a>. Lisenssi: <a href="https://www.pexels.com/fi-fi/license/">Pexels-lisenssi</a>. Haettu 3.12.2026.</li>
+  </ul>
+
+  <h2>Tekoäly</h2>
+  <ul class="plain">
+    <li>Claude (Anthropic). Käytetty sivuston rakenteen suunnitteluun ja tekstiluonnosten pohjana. Sisältö on tarkistettu yllä olevista lähteistä. Käyttöpäivä 3.12.2026.</li>
+  </ul>
+</section>
+</main>
+<footer class="site-footer">
+  <p>Kurssitehtävä, Oulun ammattikorkeakoulu. Kuvat kansiossa <code>kuvat/</code>.</p>
+</footer>
+</body>
+</html>
